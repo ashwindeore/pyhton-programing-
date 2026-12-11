@@ -1,0 +1,106 @@
+
+import random
+
+HANGMAN = [
+    """
+     +---+
+         |
+         |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+         |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+     |   |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|   |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|\\  |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|\\  |
+    /    |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|\\  |
+    / \\  |
+        ===
+    """
+]
+
+def play_game():
+    words = ["PYTHON", "APPLE", "COMPUTER",
+             "PROGRAM", "ENGINEERING"]
+
+    secret_word = random.choice(words)
+    guessed_letters = set()
+    wrong_attempts = 0
+    max_attempts = 6
+
+    print("===== HANGMAN GAME =====")
+
+    while wrong_attempts < max_attempts:
+        print(HANGMAN[wrong_attempts])
+
+        display = " ".join(
+            letter if letter in guessed_letters else "_"
+            for letter in secret_word
+        )
+
+        print("Word:", display)
+        print("Attempts left:", max_attempts - wrong_attempts)
+
+        guess = input("Enter one letter: ").strip().upper()
+
+        if len(guess) != 1 or not guess.isalpha():
+            print("Enter only one alphabet letter.")
+            continue
+
+        if guess in guessed_letters:
+            print("Already guessed!")
+            continue
+
+        guessed_letters.add(guess)
+
+        if guess in secret_word:
+            print("Correct guess!")
+        else:
+            wrong_attempts += 1
+            print("Wrong guess!")
+
+        if all(letter in guessed_letters for letter in secret_word):
+            print("Congratulations! YOU WIN!")
+            print("Secret word:", secret_word)
+            return
+
+    print(HANGMAN[6])
+    print("GAME OVER!")
+    print("Correct word:", secret_word)
+
+
+play_game()
